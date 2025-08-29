@@ -14,7 +14,7 @@ public class LoginController extends HttpServlet {
   protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
     HttpSession session = req.getSession(false);
     if (session != null && session.getAttribute("account") != null) {
-      resp.sendRedirect(req.getContextPath()+ "/waiting"); // theo slide :contentReference[oaicite:14]{index=14}
+      resp.sendRedirect(req.getContextPath()+ "/waiting"); 
       return;
     }
     // Check cookie "username" (remember me)
@@ -24,7 +24,7 @@ public class LoginController extends HttpServlet {
         if (Constant.COOKIE_REMEMBER.equals(c.getName())) {
           session = req.getSession(true);
           session.setAttribute(Constant.SESSION_USERNAME, c.getValue());
-          resp.sendRedirect(req.getContextPath()+ "/waiting"); // theo slide :contentReference[oaicite:15]{index=15}
+          resp.sendRedirect(req.getContextPath()+ "/waiting"); 
           return;
         }
       }
@@ -42,7 +42,7 @@ public class LoginController extends HttpServlet {
     boolean isRememberMe = "on".equals(req.getParameter("remember"));
 
     if (username == null || username.isEmpty() || password == null || password.isEmpty()) {
-      req.setAttribute("alert", "Tài khoản hoặc mật khẩu không được rỗng"); // theo slide :contentReference[oaicite:16]{index=16}
+      req.setAttribute("alert", "Tài khoản hoặc mật khẩu không được rỗng");
       req.getRequestDispatcher("/views/login.jsp").forward(req, resp);
       return;
     }
@@ -63,7 +63,7 @@ public class LoginController extends HttpServlet {
 
   private void saveRememberMe(HttpServletResponse response, String username) {
     Cookie cookie = new Cookie(Constant.COOKIE_REMEMBER, username);
-    cookie.setMaxAge(30*60); // 30 phút, giống slide :contentReference[oaicite:19]{index=19}
+    cookie.setMaxAge(30*60); 
     response.addCookie(cookie);
   }
 }

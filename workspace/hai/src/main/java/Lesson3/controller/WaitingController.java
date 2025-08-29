@@ -27,13 +27,13 @@ public class WaitingController extends HttpServlet {
             // Điều hướng theo roleid
             switch (user.getRoleid()) {
                 case 1: // Admin
-                    resp.sendRedirect(req.getContextPath() + "/admin/home");
+                	req.getRequestDispatcher("/views/admin.jsp").forward(req, resp);
                     break;
                 case 2: // Manager
-                    resp.sendRedirect(req.getContextPath() + "/manager/home");
+                	req.getRequestDispatcher("/views/manager.jsp").forward(req, resp);
                     break;
                 default: // User thường
-                    resp.sendRedirect(req.getContextPath() + "/home");
+                	req.getRequestDispatcher("/views/home.jsp").forward(req, resp);
                     break;
             }
         } else {
